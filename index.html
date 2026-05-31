@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메모리 반도체 5대 종목 비교 분석 — 단기 수익률 랭킹 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+:root{
+  --sam:#1428A0;--sam-l:#3B5FFF;
+  --hynix:#E4002B;--hynix-l:#FF4D6A;
+  --mu:#00B4D8;--mu-l:#48CAE4;
+  --kioxia:#FF6B35;--kioxia-l:#FF9A6C;
+  --sndk:#FF0066;--sndk-l:#FF4D94;
+  --gold:#FFD700;--green:#00E676;--red:#FF5252;
+  --bg:#060B18;--card:rgba(255,255,255,.04);--card-b:rgba(255,255,255,.08);
+  --t:#C0C8DA;--b:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.7;}
+.bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.1;animation:of 25s ease-in-out infinite;}
+.orb:nth-child(1){width:550px;height:550px;background:var(--sam-l);top:-12%;left:-8%;animation-delay:0s;}
+.orb:nth-child(2){width:450px;height:450px;background:var(--hynix);top:35%;right:-5%;animation-delay:-6s;}
+.orb:nth-child(3){width:400px;height:400px;background:var(--mu);bottom:-8%;left:20%;animation-delay:-12s;}
+.orb:nth-child(4){width:350px;height:350px;background:var(--sndk);top:60%;left:55%;animation-delay:-18s;}
+.orb:nth-child(5){width:300px;height:300px;background:var(--kioxia);top:10%;left:40%;animation-delay:-3s;}
+@keyframes of{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-40px) scale(1.08);}66%{transform:translate(-25px,30px) scale(.94);}}
+.container{max-width:1150px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+section{padding:80px 0;}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;}
+.hero-content{max-width:900px;}
+.badge{display:inline-block;padding:8px 22px;border-radius:50px;font-size:.78rem;font-weight:700;color:#fff;margin-bottom:22px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(135deg,var(--sam-l),var(--hynix),var(--mu),var(--kioxia),var(--sndk));background-size:300% 300%;animation:gd 6s ease infinite;}
+@keyframes gd{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;color:var(--b);line-height:1.3;margin-bottom:18px;}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.45);max-width:650px;margin:0 auto 30px;}
+
+/* Ticker Strip */
+.ticker-strip{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.ticker{padding:12px 20px;border-radius:14px;background:var(--card);border:1px solid var(--card-b);text-align:center;min-width:120px;}
+.ticker .tk-name{font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:4px;}
+.ticker .tk-price{font-size:1.2rem;font-weight:900;}
+.ticker .tk-ytd{font-size:.7rem;font-weight:700;margin-top:2px;}
+
+/* Section Labels */
+.sl{display:inline-block;padding:6px 18px;border-radius:30px;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;color:#fff;}
+.sl-g{background:linear-gradient(135deg,var(--sam-l),var(--mu));}
+.st{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:900;color:var(--b);margin-bottom:12px;line-height:1.3;}
+.sd{font-size:.92rem;color:rgba(255,255,255,.4);margin-bottom:36px;max-width:700px;}
+
+/* Rank Cards */
+.rank-list{display:flex;flex-direction:column;gap:20px;}
+.rank-card{display:grid;grid-template-columns:80px 1fr 200px;align-items:center;gap:20px;padding:28px;border-radius:20px;background:var(--card);border:1px solid var(--card-b);transition:transform .3s,border-color .3s;}
+.rank-card:hover{transform:translateY(-3px);}
+.rank-num{text-align:center;}
+.rank-num .rn{font-size:2.5rem;font-weight:900;line-height:1;}
+.rank-num .rn-label{font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.rank-info h3{font-size:1.2rem;font-weight:900;margin-bottom:4px;}
+.rank-info .ri-ticker{font-size:.8rem;color:rgba(255,255,255,.35);margin-bottom:8px;}
+.rank-info .ri-reason{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.6;}
+.rank-metrics{display:flex;flex-direction:column;gap:8px;}
+.rm{display:flex;justify-content:space-between;padding:6px 12px;background:rgba(255,255,255,.03);border-radius:8px;}
+.rm .rm-l{font-size:.7rem;color:rgba(255,255,255,.35);}
+.rm .rm-v{font-size:.8rem;font-weight:700;}
+.rank-card:nth-child(1){border-color:rgba(255,215,0,.3);} .rank-card:nth-child(1) .rn{color:var(--gold);} .rank-card:nth-child(1) h3{color:var(--gold);}
+.rank-card:nth-child(2){border-color:rgba(192,192,192,.3);} .rank-card:nth-child(2) .rn{color:#C0C0C0;} .rank-card:nth-child(2) h3{color:#C0C0C0;}
+.rank-card:nth-child(3){border-color:rgba(205,127,50,.3);} .rank-card:nth-child(3) .rn{color:#CD7F32;} .rank-card:nth-child(3) h3{color:#CD7F32;}
+.rank-card:nth-child(4) .rn{color:rgba(255,255,255,.3);} .rank-card:nth-child(4) h3{color:var(--t);}
+.rank-card:nth-child(5) .rn{color:rgba(255,255,255,.2);} .rank-card:nth-child(5) h3{color:rgba(255,255,255,.5);}
+
+/* Company Profile Cards */
+.co-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+.co-card{border-radius:20px;background:var(--card);border:1px solid var(--card-b);overflow:hidden;transition:transform .3s;}
+.co-card:hover{transform:translateY(-3px);}
+.co-header{padding:24px 28px;display:flex;align-items:center;gap:20px;}
+.co-logo{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#fff;}
+.co-header-info h3{font-size:1.3rem;font-weight:900;color:var(--b);}
+.co-header-info .chi{font-size:.8rem;color:rgba(255,255,255,.35);}
+.co-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:rgba(255,255,255,.05);}
+.cs{padding:16px;text-align:center;background:var(--bg);}
+.cs .csv{font-size:1.2rem;font-weight:900;} .cs .csl{font-size:.65rem;color:rgba(255,255,255,.35);margin-top:2px;}
+.co-body{padding:24px 28px;}
+.co-body h4{font-size:.9rem;font-weight:700;color:var(--b);margin-bottom:10px;}
+.co-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.co-tag{padding:4px 12px;border-radius:20px;font-size:.7rem;font-weight:600;}
+.co-tag.bull{background:rgba(0,230,118,.1);color:var(--green);}
+.co-tag.bear{background:rgba(255,82,82,.1);color:var(--red);}
+
+/* Compare Table */
+.ct{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:.82rem;}
+.ct th{padding:10px 12px;text-align:center;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3);}
+.ct th:first-child{text-align:left;}
+.ct td{padding:12px;background:var(--card);border-top:1px solid var(--card-b);border-bottom:1px solid var(--card-b);text-align:center;}
+.ct td:first-child{border-left:1px solid var(--card-b);border-radius:10px 0 0 10px;font-weight:700;color:var(--b);text-align:left;}
+.ct td:last-child{border-right:1px solid var(--card-b);border-radius:0 10px 10px 0;}
+.ct .best{font-weight:700;}
+.ct .muted{color:rgba(255,255,255,.3);}
+
+/* Bar Charts */
+.bar-c{margin-bottom:12px;} .bar-r{display:flex;justify-content:space-between;margin-bottom:4px;}
+.bar-l{font-size:.82rem;font-weight:500;color:var(--b);} .bar-v{font-size:.82rem;font-weight:700;}
+.bar-t{height:10px;background:rgba(255,255,255,.04);border-radius:10px;overflow:hidden;}
+.bar-f{height:100%;border-radius:10px;width:0;transition:width 1.6s cubic-bezier(.25,.46,.45,.94);}
+
+/* Share Row */
+.share-row{display:flex;height:36px;border-radius:10px;overflow:hidden;margin-bottom:6px;}
+.share-seg{display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;min-width:30px;}
+
+/* Verdict */
+.verdict{padding:50px 30px;text-align:center;border-radius:24px;border:1px solid rgba(255,215,0,.2);background:linear-gradient(135deg,rgba(255,215,0,.05),rgba(0,180,216,.03));}
+.verdict .vl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--gold);margin-bottom:14px;}
+.verdict h2{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:900;color:var(--b);margin-bottom:14px;line-height:1.4;}
+.verdict p{font-size:.9rem;color:rgba(255,255,255,.5);max-width:650px;margin:0 auto;}
+.verdict-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px;}
+.vg-item{padding:20px 12px;border-radius:14px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--card-b);}
+.vg-item .vg-rank{font-size:1.5rem;font-weight:900;margin-bottom:6px;}
+.vg-item .vg-name{font-size:.78rem;font-weight:700;color:var(--b);margin-bottom:4px;}
+.vg-item .vg-up{font-size:.7rem;font-weight:700;}
+
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  .rank-card{grid-template-columns:60px 1fr;gap:14px;} .rank-metrics{display:none;}
+  .co-stats{grid-template-columns:repeat(3,1fr);}
+  .verdict-grid{grid-template-columns:repeat(2,1fr);}
+  .ct{font-size:.72rem;} .ct td,.ct th{padding:8px 6px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-content fade-up">
+  <div class="badge">Memory Semiconductor Showdown 2026</div>
+  <h1>메모리 반도체 5대 종목<br>단기 수익률 랭킹</h1>
+  <p>SK하이닉스, 삼성전자, 마이크론, 키옥시아, 샌디스크 — AI 슈퍼사이클의 승자는 누구인가? 지금 사면 가장 빨리 수익을 줄 종목을 분석합니다.</p>
+  <div class="ticker-strip">
+    <div class="ticker"><div class="tk-name">삼성전자</div><div class="tk-price" style="color:var(--sam-l);">₩317,000</div><div class="tk-ytd" style="color:var(--green);">YTD +149%</div></div>
+    <div class="ticker"><div class="tk-name">SK하이닉스</div><div class="tk-price" style="color:var(--hynix);">₩2,333,000</div><div class="tk-ytd" style="color:var(--green);">YTD +245%</div></div>
+    <div class="ticker"><div class="tk-name">Micron</div><div class="tk-price" style="color:var(--mu);">$965</div><div class="tk-ytd" style="color:var(--green);">YTD +200%</div></div>
+    <div class="ticker"><div class="tk-name">Kioxia</div><div class="tk-price" style="color:var(--kioxia);">¥65,850</div><div class="tk-ytd" style="color:var(--green);">IPO+4,400%</div></div>
+    <div class="ticker"><div class="tk-name">SanDisk</div><div class="tk-price" style="color:var(--sndk);">$1,684</div><div class="tk-ytd" style="color:var(--green);">YTD +505%</div></div>
+  </div>
+</div>
+</div>
+
+<!-- SECTION 1: 단기수익 랭킹 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl sl-g">Short-Term Return Ranking</div>
+    <div class="st">단기 수익률 랭킹 (3~6개월)</div>
+    <div class="sd">애널리스트 목표가 괴리율, 이익 모멘텀, 향후 촉매, 밸류에이션을 종합 평가했습니다</div>
+  </div>
+
+  <div class="rank-list fade-up">
+    <!-- #1 Samsung -->
+    <div class="rank-card">
+      <div class="rank-num"><div class="rn">1</div><div class="rn-label">Best Pick</div></div>
+      <div class="rank-info">
+        <h3>삼성전자</h3>
+        <div class="ri-ticker">005930.KS · 시가총액 $1.15T</div>
+        <div class="ri-reason">최고의 리스크/리워드. Forward P/E 5.9x로 가장 저평가. 애널리스트 목표가가 아직 현재가 위에 있는 유일한 대형주. HBM4 최초 상용 양산, Q1 영업이익 YoY +756%, 반도체 이익만으로 전사 이익의 94%를 차지하며 실적 폭발 중.</div>
+      </div>
+      <div class="rank-metrics">
+        <div class="rm"><div class="rm-l">목표가 괴리</div><div class="rm-v" style="color:var(--green);">+17%</div></div>
+        <div class="rm"><div class="rm-l">Forward P/E</div><div class="rm-v">5.9x</div></div>
+        <div class="rm"><div class="rm-l">Q1 OP 성장</div><div class="rm-v" style="color:var(--green);">+756%</div></div>
+      </div>
+    </div>
+
+    <!-- #2 SanDisk -->
+    <div class="rank-card">
+      <div class="rank-num"><div class="rn">2</div><div class="rn-label">Runner Up</div></div>
+      <div class="rank-info">
+        <h3>SanDisk</h3>
+        <div class="ri-ticker">NASDAQ: SNDK · 시가총액 $251B</div>
+        <div class="ri-reason">애널리스트 목표가 괴리율 +46%로 5종목 중 최대. 매출 +251% YoY, 적자에서 순이익률 61%로 극적 전환. $420억 장기 계약 확보, $60억 자사주 매입 프로그램이 주가 하방을 지지. S&P 500 올해 최고 수익률 종목.</div>
+      </div>
+      <div class="rank-metrics">
+        <div class="rm"><div class="rm-l">목표가 괴리</div><div class="rm-v" style="color:var(--green);">+46%</div></div>
+        <div class="rm"><div class="rm-l">Forward P/E</div><div class="rm-v">8.9x</div></div>
+        <div class="rm"><div class="rm-l">매출 성장</div><div class="rm-v" style="color:var(--green);">+251%</div></div>
+      </div>
+    </div>
+
+    <!-- #3 Micron -->
+    <div class="rank-card">
+      <div class="rank-num"><div class="rn">3</div><div class="rn-label">Momentum</div></div>
+      <div class="rank-info">
+        <h3>Micron Technology</h3>
+        <div class="ri-ticker">NASDAQ: MU · 시가총액 $1.0T+</div>
+        <div class="ri-reason">6/24 Q3 실적 발표가 최대 단기 촉매. 가이던스 매출 $33.5B·마진 81%는 역대급. UBS $1,625, Susquehanna $1,750 목표가 제시. 다만 1개월 +80% 급등 후 단기 과열 리스크 존재. 컨센서스 평균($712)은 현재가 하회.</div>
+      </div>
+      <div class="rank-metrics">
+        <div class="rm"><div class="rm-l">Top 목표가</div><div class="rm-v" style="color:var(--green);">$1,750</div></div>
+        <div class="rm"><div class="rm-l">Forward P/E</div><div class="rm-v">9.6x</div></div>
+        <div class="rm"><div class="rm-l">1개월 수익</div><div class="rm-v" style="color:var(--green);">+80%</div></div>
+      </div>
+    </div>
+
+    <!-- #4 SK Hynix -->
+    <div class="rank-card">
+      <div class="rank-num"><div class="rn">4</div><div class="rn-label">Priced In</div></div>
+      <div class="rank-info">
+        <h3>SK하이닉스</h3>
+        <div class="ri-ticker">000660.KS · 시가총액 $1.08T</div>
+        <div class="ri-reason">HBM 1위(점유율 50-55%), 영업이익률 72%로 펀더멘털 최강. 하지만 YTD +245% 급등으로 애널리스트 평균 목표가(₩208만)를 이미 돌파. Forward P/E 5.9x는 매력적이나 단기 상승 여력은 제한적. HBM4에서 70% 점유율 전망이 장기 모멘텀.</div>
+      </div>
+      <div class="rank-metrics">
+        <div class="rm"><div class="rm-l">목표가 괴리</div><div class="rm-v" style="color:var(--red);">-12%</div></div>
+        <div class="rm"><div class="rm-l">Forward P/E</div><div class="rm-v">5.9x</div></div>
+        <div class="rm"><div class="rm-l">영업이익률</div><div class="rm-v">72%</div></div>
+      </div>
+    </div>
+
+    <!-- #5 Kioxia -->
+    <div class="rank-card">
+      <div class="rank-num"><div class="rn">5</div><div class="rn-label">Overextended</div></div>
+      <div class="rank-info">
+        <h3>Kioxia</h3>
+        <div class="ri-ticker">TYO: 285A · 시가총액 $195B</div>
+        <div class="ri-reason">IPO 대비 +4,400% 상승으로 5종목 중 가장 과열. 모든 애널리스트 목표가(평균 ¥24,618~55,415)를 크게 상회. NAND 전문이라 HBM 수혜 제한적. 미국 상장 추진이 와일드카드지만 시기 불확실. 단기 조정 리스크 가장 높음.</div>
+      </div>
+      <div class="rank-metrics">
+        <div class="rm"><div class="rm-l">목표가 괴리</div><div class="rm-v" style="color:var(--red);">-20%+</div></div>
+        <div class="rm"><div class="rm-l">Forward P/E</div><div class="rm-v">6.2x</div></div>
+        <div class="rm"><div class="rm-l">HBM 사업</div><div class="rm-v" style="color:var(--red);">없음</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 2: 핵심 지표 비교 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl sl-g">Full Comparison</div>
+    <div class="st">5종목 핵심 지표 비교</div>
+  </div>
+  <div class="card fade-up" style="overflow-x:auto;padding:20px;">
+    <table class="ct">
+      <thead><tr>
+        <th>지표</th>
+        <th style="color:var(--sam-l)">삼성전자</th>
+        <th style="color:var(--hynix)">SK하이닉스</th>
+        <th style="color:var(--mu)">Micron</th>
+        <th style="color:var(--kioxia)">Kioxia</th>
+        <th style="color:var(--sndk)">SanDisk</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>현재가</td>
+          <td>₩317,000</td><td>₩2,333,000</td><td>$965</td><td>¥65,850</td><td>$1,684</td>
+        </tr>
+        <tr>
+          <td>시가총액</td>
+          <td class="best" style="color:var(--gold)">$1.15T</td><td>$1.08T</td><td>$1.0T+</td><td>$195B</td><td>$251B</td>
+        </tr>
+        <tr>
+          <td>YTD 수익률</td>
+          <td>+149%</td><td>+245%</td><td>+200%</td><td class="best" style="color:var(--gold)">+4,400%</td><td>+505%</td>
+        </tr>
+        <tr>
+          <td>Forward P/E</td>
+          <td class="best" style="color:var(--green)">5.9x</td><td class="best" style="color:var(--green)">5.9x</td><td>9.6x</td><td>6.2x</td><td>8.9x</td>
+        </tr>
+        <tr>
+          <td>매출 성장(YoY)</td>
+          <td>+69%</td><td>+198%</td><td class="best" style="color:var(--green)">+196%</td><td>+37%</td><td class="best" style="color:var(--green)">+251%</td>
+        </tr>
+        <tr>
+          <td>영업이익률</td>
+          <td>43%</td><td class="best" style="color:var(--gold)">72%</td><td>69%</td><td>27%</td><td>~61%</td>
+        </tr>
+        <tr>
+          <td>DRAM 사업</td>
+          <td class="best" style="color:var(--green)">38% (#1)</td><td style="color:var(--green)">32% (#2)</td><td>22% (#3)</td><td class="muted">없음</td><td class="muted">없음</td>
+        </tr>
+        <tr>
+          <td>NAND 사업</td>
+          <td class="best" style="color:var(--green)">30% (#1)</td><td>18% (#2)</td><td>12% (#5)</td><td>15% (#3)</td><td>14% (#4)</td>
+        </tr>
+        <tr>
+          <td>HBM 사업</td>
+          <td>35-40% (#2)</td><td class="best" style="color:var(--gold)">50-55% (#1)</td><td>~10% (#3)</td><td class="muted">없음</td><td class="muted">없음</td>
+        </tr>
+        <tr>
+          <td>목표가 괴리</td>
+          <td class="best" style="color:var(--green)">+17%</td><td style="color:var(--red)">-12%</td><td style="color:var(--red)">혼재*</td><td style="color:var(--red)">-20%+</td><td class="best" style="color:var(--green)">+46%</td>
+        </tr>
+        <tr>
+          <td>제품 다각화</td>
+          <td class="best" style="color:var(--green)">최고</td><td>DRAM+NAND+HBM</td><td>DRAM+NAND+HBM</td><td class="muted">NAND Only</td><td class="muted">NAND Only</td>
+        </tr>
+        <tr>
+          <td>단기 추천</td>
+          <td class="best" style="color:var(--gold)">★★★★★</td><td>★★★☆☆</td><td>★★★★☆</td><td>★★☆☆☆</td><td>★★★★☆</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 3: 시장점유율 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl sl-g">Market Share</div>
+    <div class="st">메모리 시장 점유율 비교</div>
+    <div class="sd">DRAM, NAND, HBM 세 시장에서의 경쟁 구도</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:24px;">
+    <!-- DRAM -->
+    <div class="card fade-up">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">DRAM 시장 점유율 (Q1 2026)</h3>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--sam-l)">삼성전자</span><span class="bar-v" style="color:var(--sam-l)">38%</span></div><div class="bar-t"><div class="bar-f" data-width="38" style="background:var(--sam-l);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--hynix)">SK하이닉스</span><span class="bar-v" style="color:var(--hynix)">32%</span></div><div class="bar-t"><div class="bar-f" data-width="32" style="background:var(--hynix);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--mu)">Micron</span><span class="bar-v" style="color:var(--mu)">22%</span></div><div class="bar-t"><div class="bar-f" data-width="22" style="background:var(--mu);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l">기타</span><span class="bar-v" style="color:rgba(255,255,255,.4)">8%</span></div><div class="bar-t"><div class="bar-f" data-width="8" style="background:rgba(255,255,255,.15);"></div></div></div>
+      <div style="margin-top:10px;font-size:.75rem;color:rgba(255,255,255,.35);">* Kioxia, SanDisk은 DRAM 사업 없음</div>
+    </div>
+
+    <!-- NAND -->
+    <div class="card fade-up">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">NAND Flash 시장 점유율 (Q1 2026)</h3>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--sam-l)">삼성전자</span><span class="bar-v" style="color:var(--sam-l)">30%</span></div><div class="bar-t"><div class="bar-f" data-width="30" style="background:var(--sam-l);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--hynix)">SK하이닉스</span><span class="bar-v" style="color:var(--hynix)">18%</span></div><div class="bar-t"><div class="bar-f" data-width="18" style="background:var(--hynix);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--kioxia)">Kioxia</span><span class="bar-v" style="color:var(--kioxia)">15%</span></div><div class="bar-t"><div class="bar-f" data-width="15" style="background:var(--kioxia);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--sndk)">SanDisk</span><span class="bar-v" style="color:var(--sndk)">14%</span></div><div class="bar-t"><div class="bar-f" data-width="14" style="background:var(--sndk);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--mu)">Micron</span><span class="bar-v" style="color:var(--mu)">12%</span></div><div class="bar-t"><div class="bar-f" data-width="12" style="background:var(--mu);"></div></div></div>
+      <div style="margin-top:10px;padding:12px;background:rgba(255,107,53,.06);border-radius:10px;border-left:3px solid var(--kioxia);">
+        <span style="font-size:.78rem;color:rgba(255,255,255,.5);">Kioxia + SanDisk JV 합산 시 <strong style="color:var(--kioxia);">~29%</strong>로 삼성에 근접</span>
+      </div>
+    </div>
+
+    <!-- HBM -->
+    <div class="card fade-up">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">HBM 시장 점유율 (2026 추정)</h3>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--hynix)">SK하이닉스</span><span class="bar-v" style="color:var(--hynix)">50-55%</span></div><div class="bar-t"><div class="bar-f" data-width="52" style="background:var(--hynix);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--sam-l)">삼성전자</span><span class="bar-v" style="color:var(--sam-l)">35-40%</span></div><div class="bar-t"><div class="bar-f" data-width="37" style="background:var(--sam-l);"></div></div></div>
+      <div class="bar-c"><div class="bar-r"><span class="bar-l" style="color:var(--mu)">Micron</span><span class="bar-v" style="color:var(--mu)">~10%</span></div><div class="bar-t"><div class="bar-f" data-width="10" style="background:var(--mu);"></div></div></div>
+      <div style="margin-top:10px;font-size:.75rem;color:rgba(255,255,255,.35);">* Kioxia, SanDisk은 HBM 사업 없음. HBM4 전환기에 점유율 변동 예상</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 4: 종목별 상세 프로필 -->
+<section>
+<div class="container">
+  <div class="fade-up">
+    <div class="sl sl-g">Company Profiles</div>
+    <div class="st">종목별 상세 프로필</div>
+  </div>
+
+  <div class="co-grid">
+    <!-- Samsung -->
+    <div class="co-card fade-up" style="border-top:3px solid var(--sam-l);">
+      <div class="co-header">
+        <div class="co-logo" style="background:var(--sam);">SEC</div>
+        <div class="co-header-info"><h3 style="color:var(--sam-l)">삼성전자</h3><div class="chi">005930.KS · 반도체+디스플레이+모바일</div></div>
+      </div>
+      <div class="co-stats">
+        <div class="cs"><div class="csv" style="color:var(--sam-l)">₩317,000</div><div class="csl">현재가</div></div>
+        <div class="cs"><div class="csv" style="color:var(--sam-l)">$1.15T</div><div class="csl">시가총액</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">5.9x</div><div class="csl">Forward P/E</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">+756%</div><div class="csl">Q1 OP YoY</div></div>
+        <div class="cs"><div class="csv">₩133.9T</div><div class="csl">Q1 매출</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">+17%</div><div class="csl">목표가 괴리</div></div>
+      </div>
+      <div class="co-body">
+        <h4>핵심 촉매</h4>
+        <div class="co-tags">
+          <span class="co-tag bull">HBM4 최초 상용 양산</span>
+          <span class="co-tag bull">DRAM 1위 탈환</span>
+          <span class="co-tag bull">Q1 OP가 FY25 전체 초과</span>
+          <span class="co-tag bull">NVIDIA 공급 확대</span>
+        </div>
+        <h4>주요 리스크</h4>
+        <div class="co-tags">
+          <span class="co-tag bear">HBM 마진 < 일반 DRAM</span>
+          <span class="co-tag bear">모바일 부진</span>
+          <span class="co-tag bear">SK하이닉스 대비 HBM 후발</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SanDisk -->
+    <div class="co-card fade-up" style="border-top:3px solid var(--sndk);">
+      <div class="co-header">
+        <div class="co-logo" style="background:var(--sndk);">SD</div>
+        <div class="co-header-info"><h3 style="color:var(--sndk)">SanDisk</h3><div class="chi">NASDAQ: SNDK · NAND 퓨어플레이 (WD에서 분리)</div></div>
+      </div>
+      <div class="co-stats">
+        <div class="cs"><div class="csv" style="color:var(--sndk)">$1,684</div><div class="csl">현재가</div></div>
+        <div class="cs"><div class="csv" style="color:var(--sndk)">$251B</div><div class="csl">시가총액</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">8.9x</div><div class="csl">Forward P/E</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">+251%</div><div class="csl">매출 성장 YoY</div></div>
+        <div class="cs"><div class="csv">$5.95B</div><div class="csl">Q3 매출</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">+46%</div><div class="csl">목표가 괴리</div></div>
+      </div>
+      <div class="co-body">
+        <h4>핵심 촉매</h4>
+        <div class="co-tags">
+          <span class="co-tag bull">$420억 장기 계약 확보</span>
+          <span class="co-tag bull">$60억 자사주 매입</span>
+          <span class="co-tag bull">적자→순이익률 61%</span>
+          <span class="co-tag bull">S&P 500 최고 수익률</span>
+        </div>
+        <h4>주요 리스크</h4>
+        <div class="co-tags">
+          <span class="co-tag bear">분리 후 독립 실적 짧음</span>
+          <span class="co-tag bear">NAND Only (HBM 없음)</span>
+          <span class="co-tag bear">NAND 사이클 변동성</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Micron -->
+    <div class="co-card fade-up" style="border-top:3px solid var(--mu);">
+      <div class="co-header">
+        <div class="co-logo" style="background:linear-gradient(135deg,var(--mu-l),var(--mu));">MU</div>
+        <div class="co-header-info"><h3 style="color:var(--mu)">Micron Technology</h3><div class="chi">NASDAQ: MU · DRAM + NAND + HBM</div></div>
+      </div>
+      <div class="co-stats">
+        <div class="cs"><div class="csv" style="color:var(--mu)">$965</div><div class="csl">현재가</div></div>
+        <div class="cs"><div class="csv" style="color:var(--mu)">$1.0T+</div><div class="csl">시가총액</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">9.6x</div><div class="csl">Forward P/E</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">81%</div><div class="csl">Q3 마진 가이던스</div></div>
+        <div class="cs"><div class="csv">$33.5B</div><div class="csl">Q3 매출 가이던스</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">$1,750</div><div class="csl">최고 목표가</div></div>
+      </div>
+      <div class="co-body">
+        <h4>핵심 촉매</h4>
+        <div class="co-tags">
+          <span class="co-tag bull">6/24 Q3 실적 발표</span>
+          <span class="co-tag bull">HBM4 양산 개시</span>
+          <span class="co-tag bull">마진 81% 역대급</span>
+          <span class="co-tag bull">5년 장기 공급 계약</span>
+        </div>
+        <h4>주요 리스크</h4>
+        <div class="co-tags">
+          <span class="co-tag bear">1개월 +80% 과열</span>
+          <span class="co-tag bear">컨센서스 평균 하회</span>
+          <span class="co-tag bear">메모리 사이클 피크 우려</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SK Hynix -->
+    <div class="co-card fade-up" style="border-top:3px solid var(--hynix);">
+      <div class="co-header">
+        <div class="co-logo" style="background:var(--hynix);">SKH</div>
+        <div class="co-header-info"><h3 style="color:var(--hynix)">SK하이닉스</h3><div class="chi">000660.KS · HBM 1위 · DRAM + NAND</div></div>
+      </div>
+      <div class="co-stats">
+        <div class="cs"><div class="csv" style="color:var(--hynix)">₩2,333,000</div><div class="csl">현재가</div></div>
+        <div class="cs"><div class="csv" style="color:var(--hynix)">$1.08T</div><div class="csl">시가총액</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">5.9x</div><div class="csl">Forward P/E</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">72%</div><div class="csl">영업이익률</div></div>
+        <div class="cs"><div class="csv">₩52.6T</div><div class="csl">Q1 매출</div></div>
+        <div class="cs"><div class="csv" style="color:var(--red)">-12%</div><div class="csl">목표가 괴리</div></div>
+      </div>
+      <div class="co-body">
+        <h4>핵심 촉매</h4>
+        <div class="co-tags">
+          <span class="co-tag bull">HBM4 점유율 70% 전망</span>
+          <span class="co-tag bull">영업이익률 72% 역대</span>
+          <span class="co-tag bull">NVIDIA 핵심 공급사</span>
+        </div>
+        <h4>주요 리스크</h4>
+        <div class="co-tags">
+          <span class="co-tag bear">목표가 이미 돌파</span>
+          <span class="co-tag bear">YTD +245% 과열</span>
+          <span class="co-tag bear">삼성 HBM 추격</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kioxia -->
+    <div class="co-card fade-up" style="border-top:3px solid var(--kioxia);">
+      <div class="co-header">
+        <div class="co-logo" style="background:var(--kioxia);">KX</div>
+        <div class="co-header-info"><h3 style="color:var(--kioxia)">Kioxia</h3><div class="chi">TYO: 285A · NAND 전문 (구 도시바 메모리)</div></div>
+      </div>
+      <div class="co-stats">
+        <div class="cs"><div class="csv" style="color:var(--kioxia)">¥65,850</div><div class="csl">현재가</div></div>
+        <div class="cs"><div class="csv" style="color:var(--kioxia)">$195B</div><div class="csl">시가총액</div></div>
+        <div class="cs"><div class="csv">6.2x</div><div class="csl">Forward P/E</div></div>
+        <div class="cs"><div class="csv" style="color:var(--green)">+37%</div><div class="csl">매출 성장 YoY</div></div>
+        <div class="cs"><div class="csv">¥2.34T</div><div class="csl">FY26 매출</div></div>
+        <div class="cs"><div class="csv" style="color:var(--red)">-20%+</div><div class="csl">목표가 괴리</div></div>
+      </div>
+      <div class="co-body">
+        <h4>핵심 촉매</h4>
+        <div class="co-tags">
+          <span class="co-tag bull">미국 ADS 상장 추진</span>
+          <span class="co-tag bull">BiCS10 (332층) 양산</span>
+          <span class="co-tag bull">NVIDIA SSD 파트너십</span>
+        </div>
+        <h4>주요 리스크</h4>
+        <div class="co-tags">
+          <span class="co-tag bear">IPO 대비 +4,400% 극단적 과열</span>
+          <span class="co-tag bear">HBM 사업 전무</span>
+          <span class="co-tag bear">목표가 전부 하회</span>
+          <span class="co-tag bear">합병 불확실성</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VERDICT -->
+<section>
+<div class="container">
+  <div class="verdict fade-up">
+    <div class="vl">Final Verdict — 단기 수익률 최종 랭킹</div>
+    <h2>지금 사면 가장 빨리 수익을 줄 순서</h2>
+    <p>애널리스트 목표가 괴리율, Forward P/E, 이익 모멘텀, 밸류에이션 버퍼를 종합 평가한 단기(3~6개월) 수익 잠재력 순위입니다. 모든 종목이 올해 큰 폭으로 상승했으므로 분할 매수를 강력 권장합니다.</p>
+    <div class="verdict-grid">
+      <div class="vg-item" style="border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.05);">
+        <div class="vg-rank" style="color:var(--gold);">1위</div>
+        <div class="vg-name">삼성전자</div>
+        <div class="vg-up" style="color:var(--green);">목표가 +17% 여력</div>
+      </div>
+      <div class="vg-item" style="border-color:rgba(192,192,192,.3);background:rgba(192,192,192,.03);">
+        <div class="vg-rank" style="color:#C0C0C0;">2위</div>
+        <div class="vg-name">SanDisk</div>
+        <div class="vg-up" style="color:var(--green);">목표가 +46% 여력</div>
+      </div>
+      <div class="vg-item" style="border-color:rgba(205,127,50,.3);background:rgba(205,127,50,.03);">
+        <div class="vg-rank" style="color:#CD7F32;">3위</div>
+        <div class="vg-name">Micron</div>
+        <div class="vg-up" style="color:var(--green);">Top $1,750 (6/24 실적)</div>
+      </div>
+      <div class="vg-item">
+        <div class="vg-rank" style="color:rgba(255,255,255,.3);">4위</div>
+        <div class="vg-name">SK하이닉스</div>
+        <div class="vg-up" style="color:var(--red);">목표가 -12% 초과</div>
+      </div>
+      <div class="vg-item">
+        <div class="vg-rank" style="color:rgba(255,255,255,.2);">5위</div>
+        <div class="vg-name">Kioxia</div>
+        <div class="vg-up" style="color:var(--red);">목표가 -20% 초과</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div style="height:60px;"></div>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+const bObs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.querySelectorAll('.bar-f').forEach(b=>{b.style.width=b.dataset.width+'%';});}});},{threshold:.2});
+document.querySelectorAll('.bar-t').forEach(el=>bObs.observe(el.parentElement));
+</script>
+</body>
+</html>
